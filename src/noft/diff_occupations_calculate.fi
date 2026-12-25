@@ -75,13 +75,15 @@
       real(kind=dp), intent(out) :: diff(:)
 !
       real(kind=dp) :: fac
+      real(kind=dp) :: tmp
       integer :: ii
 !
       fac = 0.5_dp * c_ddft
       do ii = ilo(1), ihi(1)
 !       diff(ii) = abs(dip(ii)-doft(ii))
 !       diff(ii) = sqrt(doft(ii)*(1.0_dp-doft(ii)))
-        diff(ii) = fac*(4.0_dp*doft(ii)*(1.0_dp-doft(ii)))**p_ddft
+        tmp = max(1.0d-20,4.0_dp*doft(ii)*(1.0_dp-doft(ii)))
+        diff(ii) = fac*(tmp)**p_ddft
       enddo
 !
       end subroutine diff_occupations_calculate_1

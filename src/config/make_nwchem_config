@@ -80,7 +80,7 @@ EXP_qm  = NWints atomscf ddscf gradients moints nwdft rimp2 hessian bq cons \
           gwmol
 EXP_smallqm  = NWints atomscf ddscf gradients moints nwdft rimp2 hessian bq cons \
           optim stepper driver vib qmd mcscf property solvation dplot \
-           mp2_grad esp etrans vscf nwmd dimqm gwmol
+           mp2_grad esp etrans vscf nwmd dimqm gwmol noft
 EXP_smallqmmm  = NWints atomscf ddscf gradients moints nwdft rimp2 hessian bq cons \
           optim stepper driver vib qmd mcscf property solvation dplot \
            mp2_grad esp etrans vscf nwmd qmmm prepar analyz dimqm gwmol
