@@ -17,6 +17,8 @@
       type(noft_instances_tp), intent(in) :: noft_instances
 !
       if (noft_params%functional.ne.ddft.and.
+     &    noft_params%functional.ne.didft.and.
+     &    noft_params%functional.ne.adidft.and.
      &    noft_params%functional.ne.ddft_ii.and.
      &    noft_params%functional.ne.dft) return
 !

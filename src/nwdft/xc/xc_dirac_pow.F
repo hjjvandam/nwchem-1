@@ -40,6 +40,13 @@ c of rho. In addition the DDFT density is a measure of how far you are from
 c single determinant state. A functional maximizing this quantity seems relevant
 c even from the a perturbation theory point of view.
 c
+c For difference densities we have to modify this functional as that density
+c might be negative. So we use
+c
+c    sign(1.0,rhoa)*abs(rhoa)**pow + sign(1.0,rhob)*abs(rhob)**pow
+c
+c instead.
+c
 c ipol also comes in through cdft.fh
       integer nq, jpol
       double precision fac, Ex
@@ -95,13 +102,13 @@ c
          call errquit("we don't do closed shell",UERR)
          P1 = -(3.0d0/PI)**(p_ddft_d-1.0d0)
          do 10 n = 1, nq
-            if (rho(n,1).gt.tol_rho)then
-               rho13=rho(n,1)**(p_ddft_d-1.0d0)
-               Amat(n,1) = Amat(n,1) + rho13
-               term = term + rho(n,1)*rho13*qwght(n)
-               if(ldew)
-     &           func(n) = func(n) + rho(n,1)*rho13*fac*P1/p_ddft_d
-            endif
+           if (abs(rho(n,1)).gt.tol_rho)then
+             rho13=sign(1.0d0,rho(n,1))*abs(rho(n,1))**(p_ddft_d-1.0d0)
+             Amat(n,1) = Amat(n,1) + rho13
+             term = term + rho(n,1)*rho13*qwght(n)
+             if(ldew)
+     &         func(n) = func(n) + rho(n,1)*rho13*fac*P1/p_ddft_d
+           endif
    10    continue
          call dscal(nq, P1*fac, Amat(1,1), 1)
 c
@@ -113,26 +120,30 @@ c        ======> SPIN-UNRESTRICTED <======
 c
          P3 = -(6.0d0/PI)**(p_ddft_d-1.0d0)
          do 20 n = 1,nq
-            if (rho(n,1).gt.tol_rho)then
-               rho32=0.0d0
-               rho33=0.0d0
-               if (rho(n,2).gt.tol_rho)
-     &             rho32=(2.0d0*rho(n,2))**p_ddft_d
-               if (rho(n,3).gt.tol_rho)
-     &             rho33=(2.0d0*rho(n,3))**p_ddft_d
-               rhot1 = 0.5d0*(rho32+rho33)
-               if (rho(n,2).gt.tol_rho)
-     &             Amat(n,1) = Amat(n,1)
-     &                       + p_ddft_d*P3*rho32*fac/(2.0d0*rho(n,2))
-               if (rho(n,3).gt.tol_rho)
-     &             Amat(n,2) = Amat(n,2)
-     &                       + p_ddft_d*P3*rho33*fac/(2.0d0*rho(n,3))
-               if (ldew)
-     &           func(n) = func(n) + rhot1*P3*fac
-               term = term + rhot1*qwght(n)
+           if (abs(rho(n,2))+abs(rho(n,3)).gt.tol_rho)then
+             rho32=0.0d0
+             rho33=0.0d0
+             if (abs(rho(n,2)).gt.tol_rho)
+     &           rho32=abs(2.0d0*rho(n,2))**p_ddft_d
+             if (abs(rho(n,3)).gt.tol_rho)
+     &           rho33=abs(2.0d0*rho(n,3))**p_ddft_d
+             rhot1 = 0.5d0*(sign(rho32,rho(n,2))+sign(rho33,rho(n,3)))
+c
+c            The sign function is effected by the divide by
+c            rho(n,2) or rho(n,3)
+c
+             if (abs(rho(n,2)).gt.tol_rho)
+     &           Amat(n,1) = Amat(n,1)
+     &                     + p_ddft_d*P3*rho32*fac/(2.0d0*rho(n,2))
+             if (abs(rho(n,3)).gt.tol_rho)
+     &           Amat(n,2) = Amat(n,2)
+     &                     + p_ddft_d*P3*rho33*fac/(2.0d0*rho(n,3))
+             if (ldew)
+     &         func(n) = func(n) + rhot1*P3*fac
+             term = term + rhot1*qwght(n)
 c      write(LuOut,*)'from xc_dirac ; rho32, rho33, qwght(n): ',
 c     &                           rho32, rho33, qwght(n)
-            endif
+           endif
    20    continue
 c
          Ex = Ex + P3*term*fac

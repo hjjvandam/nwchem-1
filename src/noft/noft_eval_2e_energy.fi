@@ -101,6 +101,8 @@
         call noft_eval_2e_energy_ab_nc(occ_1e_a,occ_1e_b,
      &                                 moab_el_2,en_2el,en_2el_corr)
       else if (functional.eq.ddft.or.
+     &         functional.eq.didft.or.
+     &         functional.eq.adidft.or.
      &         functional.eq.ddft_ii) then
         if (s_ls.eq.s0_ls) then
           call noft_eval_2e_energy_ab_ls(c_ls,c_ols,p_ls,p_ols,

@@ -40,6 +40,11 @@ c of rho. In addition the DDFT density is a measure of how far you are from
 c single determinant state. A functional maximizing this quantity seems relevant
 c even from the a perturbation theory point of view.
 c
+c for difference density calculations we need to modify this functional because
+c this density may have negative values. For this we use
+c
+c    sign(1.0,rhoa*rhob)*abs(rhoa*rhob)**(pow/2)
+c
 c This form also accounts for the fact that alpha-beta correlation is the main
 c contribution to the correlation energy. Allowing for spin symmetry breaking
 c in, e.g. H2, rhoa-->0 where rhob > 0 and vice versa, so the correlation
@@ -75,7 +80,7 @@ c
       double precision P1, P2, P3, P4, PI
       double precision tol_rho1
 c
-c Daniel (5-23-12): P1 and P2 are for restricted calculations, P3 
+c Daniel (5-23-12): P1 and P2 are for restricted calculations, P3
 c and P4 are for unrestricted calculations.
 c
 c     P1 =       -(3/PI)**(1/3)
@@ -121,18 +126,22 @@ c
             if (rho(n,1).gt.tol_rho)then
                rho32=0.0d0
                rho33=0.0d0
-               if (rho(n,2).gt.tol_rho)
+               if (abs(rho(n,2)).gt.tol_rho)
      &             rho32=(2.0d0*rho(n,2))
-               if (rho(n,3).gt.tol_rho)
+               if (abs(rho(n,3)).gt.tol_rho)
      &             rho33=(2.0d0*rho(n,3))
-               rhot1 = 1.0d0*(rho32*rho33)**(p_ddft_d/2.0d0)
-               if (rho(n,2).gt.tol_rho)
+               rhot1 = 1.0d0*abs(rho32*rho33)**(p_ddft_d/2.0d0)
+c
+c              the sign function is effected by dividing by
+c              rho32 or rho33
+c
+               if (abs(rho(n,2)).gt.tol_rho)
      &             Amat(n,1) = Amat(n,1) + p_ddft_d*P3*rhot1*fac/rho32
-               if (rho(n,3).gt.tol_rho)
+               if (abs(rho(n,3)).gt.tol_rho)
      &             Amat(n,2) = Amat(n,2) + p_ddft_d*P3*rhot1*fac/rho33
                if (ldew)
-     &           func(n) = func(n) + rhot1*P3*fac
-               term = term + rhot1*qwght(n)
+     &           func(n) = func(n) + sign(rhot1,rho32*rho33)*P3*fac
+               term = term + sign(rhot1,rho32*rho33)*qwght(n)
 c      write(LuOut,*)'from xc_dirac ; rho32, rho33, qwght(n): ',
 c     &                           rho32, rho33, qwght(n)
             endif

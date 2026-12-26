@@ -731,7 +731,7 @@ c
                P_MAXJ=0d0
                do jat=1,iat
                   if(iniz(jat).ne.0) 
-     .                 P_MAXJ=max(P_MAXJ,rdens_atom(jat,iat,1))
+     .                 P_MAXJ=max(P_MAXJ,abs(rdens_atom(jat,iat,1)))
                enddo
             endif
             if (wmax*FUNC_MAXI*FUNC_MAXJ*P_MAXJ.ge.tol_rho) then
@@ -744,9 +744,9 @@ c
                      FUNC_MAXJ=rchi_atom(jat)
                      if(grad)
      .                    FUNC_MAXJ = max(FUNC_MAXJ,rdelchi_atom(jat))
-                     P_MAXIJ = rdens_atom(iat,jat,1)
+                     P_MAXIJ = abs(rdens_atom(iat,jat,1))
                      if(ipol.eq.2) P_MAXIJ = max(P_MAXIJ,
-     &                    rdens_atom(iat,jat,2))
+     &                    abs(rdens_atom(iat,jat,2)))
                      if(wmax*FUNC_MAXI*FUNC_MAXJ*P_MAXIJ.ge.tol_rho)then
 c     
                         do ipert = 1,npert

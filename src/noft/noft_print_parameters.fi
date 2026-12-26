@@ -65,7 +65,12 @@
         else if (noft_params%functional.eq.nocorrelation) then
           write(luout,'("no-correlation functional")')
         else if (noft_params%functional.eq.ddft) then
-          write(luout,'("difference density functional (ddft)")')
+          write(luout,'("deviation density functional (ddft)")')
+        else if (noft_params%functional.eq.didft) then
+          write(luout,'("difference density functional (didft)")')
+        else if (noft_params%functional.eq.adidft) then
+          write(luout,'("absolute difference density functional ",$)')
+          write(luout,'("(adidft)")')
         else if (noft_params%functional.eq.ddft_ii) then
           write(luout,'("difference density functional II (ddft_ii)")')
         else if (noft_params%functional.eq.dft) then
@@ -175,6 +180,8 @@
         write(luout,'(" number of virtual orbitals    : ",$)')
         write(luout,'(i6)')noft_params%nvirtual_a
         if (noft_params%functional.eq.ddft.or.
+     &      noft_params%functional.eq.didft.or.
+     &      noft_params%functional.eq.adidft.or.
      &      noft_params%functional.eq.ddft_ii.or.
      &      noft_params%functional.eq.dft) then
           call noft_print_xc()

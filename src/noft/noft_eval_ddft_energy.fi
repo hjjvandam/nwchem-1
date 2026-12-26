@@ -86,6 +86,8 @@
       noft_energy%e_correlation_ddft = 0.0_dp
       noft_energy%e_correlation_dft = 0.0_dp
       if (noft_parameters%functional.ne.ddft.and.
+     &    noft_parameters%functional.ne.didft.and.
+     &    noft_parameters%functional.ne.adidft.and.
      &    noft_parameters%functional.ne.ddft_ii.and.
      &    noft_parameters%functional.ne.dft) then
         !
@@ -106,7 +108,13 @@
       call ddft_occupations_calculate(noft_parameters,noft_occupations,
      &                                dip_occupations)
       if (noft_parameters%functional.eq.ddft) then
+        call dev_occupations_calculate(noft_parameters,
+     &       noft_occupations,dip_occupations,diff_occupations)
+      else if (noft_parameters%functional.eq.didft) then
         call diff_occupations_calculate(noft_parameters,
+     &       noft_occupations,dip_occupations,diff_occupations)
+      else if (noft_parameters%functional.eq.adidft) then
+        call adiff_occupations_calculate(noft_parameters,
      &       noft_occupations,dip_occupations,diff_occupations)
       else if (noft_parameters%functional.eq.ddft_ii) then
         call diff_occupations_calculate_ii(noft_parameters,
@@ -133,6 +141,8 @@
         call noft_eval_density_matrix_ao(noft_parameters,
      &       noft_occupations,noft_wavefunction,g_dens)
       else if (noft_parameters%functional.eq.ddft.or.
+     &         noft_parameters%functional.eq.didft.or.
+     &         noft_parameters%functional.eq.adidft.or.
      &         noft_parameters%functional.eq.ddft_ii) then
         call noft_eval_density_matrix_ao(noft_parameters,
      &       diff_occupations,noft_wavefunction,g_dens)

@@ -490,12 +490,65 @@
 !           this module always uses 100% exact exchange so functionals
 !           should be selected accordingly
 !
+!           the density is the deviation density, which is a measure
+!           for the "distance" to any single determinant electron
+!           density
+!
 !           "xc" must be present on the input line but xc_input cannot
 !           process it so we have to skip it.
 !           (Maybe if "xc" is not present we should pick a default
 !           functional.)
 !
             functional = ddft
+            call inp_set_field(inp_cur_field()+1)
+            call xc_input(rtdb, 'dft')
+          else if (inp_compare(.false.,test(1:inp_strlen(test)),
+     &                         "didft"))
+     &    then
+!
+!           didft xc <exchange-correlation functional specification>
+!
+!           this module always uses 100% exact exchange so functionals
+!           should be selected accordingly
+!
+!           the density is the difference density, which is the
+!           difference of the density of the nearest single determinant
+!           and the actual density. The difference density has both
+!           positive and negative lobes (it should integrate to 0 when
+!           p_ddft equals 1.0), and therefore requires special treatment
+!           of the functionals. Note that contributions from different
+!           orbitals might partially negate each other.
+!
+!           "xc" must be present on the input line but xc_input cannot
+!           process it so we have to skip it.
+!           (Maybe if "xc" is not present we should pick a default
+!           functional.)
+!
+            functional = didft
+            call inp_set_field(inp_cur_field()+1)
+            call xc_input(rtdb, 'dft')
+          else if (inp_compare(.false.,test(1:inp_strlen(test)),
+     &                         "adidft"))
+     &    then
+!
+!           adidft xc <exchange-correlation functional specification>
+!
+!           this module always uses 100% exact exchange so functionals
+!           should be selected accordingly
+!
+!           the density is the absolute difference density, which is the
+!           the density obtained from the absolute values of the
+!           difference of the occupation numbers of the correlated state
+!           and the nearest single determinant state. Hence the
+!           absolute difference density is both non-negative, and
+!           additive in the sense that all orbital contributions add up.
+!
+!           "xc" must be present on the input line but xc_input cannot
+!           process it so we have to skip it.
+!           (Maybe if "xc" is not present we should pick a default
+!           functional.)
+!
+            functional = adidft
             call inp_set_field(inp_cur_field()+1)
             call xc_input(rtdb, 'dft')
           else if (inp_compare(.false.,test(1:inp_strlen(test)),
