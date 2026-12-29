@@ -1,5 +1,5 @@
       Subroutine grid_quadv0a(g_dens, ncoef_max, natoms, 
-     &                       rho_int, nqtot, 
+     &                       rho_int, rho_absint, nqtot,
      &                       iniz, ifin, rho, delrho, 
      &                       hess, qwght, qxyz, xyz,iscr,nscr,
      &                       expo, ccoef, Bmat, Fmat, 
@@ -38,6 +38,8 @@ c
 #include "steric.fh"
 #include "msgids.fh"
 c
+!     rho_int and rho_absint are declared in grid_quad.fh
+!
       double precision rqbuf(*)
       double precision rad
       
@@ -192,7 +194,7 @@ c
             call grid_quadv0b(
      &       ictr_buf,qxyz, qwght, nqpts,rad,grad,
      &       g_dens, ncoef_max, natoms, 
-     &       rho_int, nqtot, 
+     &       rho_int, rho_absint, nqtot,
      &       iniz, ifin, rho, delrho, 
      &       hess,  xyz,iscr,nscr,
      &       expo, ccoef, Bmat, Fmat, 

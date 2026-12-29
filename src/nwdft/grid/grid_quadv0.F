@@ -103,9 +103,15 @@ c
       logical do_scf, do_cpks_l, do_cpks_r, do_nmrks_r, do_xdm
       integer max_elem_ang_scr, max_component
       integer nexpo,nibf
-      double precision rho_int, ex, ec,dummy(3),job_grid_acc,rho_err
+      double precision rho_int, ex, ec,dummy(4),job_grid_acc,rho_err
+      double precision rho_absint
       integer ii,isp
-      equivalence (dummy(1),Ex), (dummy(2),Ec), (dummy(3),rho_int)
+c
+c     HvD: When using difference densities then rho integrated should
+c     give 0. So integrating abs(rho) provides useful extra information
+c
+      equivalence (dummy(1),Ex), (dummy(2),Ec), (dummy(3),rho_int),
+     &            (dummy(4),rho_absint)
 c
       logical use_nwxc
       logical fon ! fractional occupancy
@@ -375,6 +381,7 @@ c     Divide the multi-center integrand into a set of single center integrands.
 c
       nqtot = 0
       rho_int = 0.D0
+      rho_absint = 0.D0
       rho_int_fde = 0.D0
 c
       if (.not.MA_Push_get(mt_dbl,3*n_per_rec,'qxyz',lqxyz,iqxyz))
@@ -808,7 +815,8 @@ c
           endif
          end if
 c
-         call grid_quadv0a(g_dens,ncoef_max,nctrs,rho_int,nqtot, 
+         call grid_quadv0a(g_dens,ncoef_max,nctrs,rho_int,rho_absint,
+     &        nqtot,
      &        int_mb(iniz), int_mb(ifin), 
      &        dbl_mb(irho), dbl_mb(idelrho), dbl_mb(ihess), 
      &        dbl_mb(iqwght), dbl_mb(iqxyz), dbl_mb(ixyz), 
@@ -869,7 +877,7 @@ c down the line for the DFT code.
          call grid_quadvw(rtdb,
      ,        int_mb(iqs),dbl_mb(iaqbuf),
      ,        dbl_mb(irij),int_mb(k_qat),
-     ,        g_dens,ncoef_max,nctrs,rho_int,nqtot, 
+     ,        g_dens,ncoef_max,nctrs,rho_int,rho_absint,nqtot,
      &        int_mb(iniz), int_mb(ifin), 
      &        dbl_mb(irho), dbl_mb(idelrho), dbl_mb(ihess), 
      &        dbl_mb(iqwght), dbl_mb(iqxyz), dbl_mb(ixyz), 
@@ -952,7 +960,7 @@ c
       endif
 c
       call ga_igop(Msg_nqtot,nqtot,1,'+')
-      call ga_dgop(Msg_Excrho,dummy,3,'+')
+      call ga_dgop(Msg_Excrho,dummy,4,'+')
 c
 cc AJL/Begin/FDE
       if (fde_option.eq.1) then
@@ -1012,12 +1020,12 @@ c
         if(oprintw) then
            if(sic_orb_occ.eq.0) then
               if (nelec.le.0.0d0) then
-                rho_err=abs(rho_int)
+                rho_err=abs(rho_absint)
               else
-                rho_err=abs(rho_int-nelec)/nelec
+                rho_err=abs(rho_absint-nelec)/nelec
               endif
            else
-              rho_err=abs(rho_int-1d0)
+              rho_err=abs(rho_absint-1d0)
            endif
 c Daniel (1-11-13): I changed the logic here to stop the warning from
 c being printed for either the TDDFT solver or TDDFT gradient solver.
@@ -1040,17 +1048,17 @@ c$$$        write(luout,'(1x,a,t15,f15.8)')
 c$$$     &     "rhodiff: ",abs(rho_int-dble(nelec))
 c$$$      end if
 c
-        rho_n = rho_int  ! integrated density
+        rho_n = rho_absint  ! integrated density
 c
         if (me.eq.0.and.oprint)then
            write(LuOut,*)
            if (fde_option.eq.0) then
-              write(LuOut,'(a,f14.6,a,i8,a,i8)')
+              write(LuOut,'(a,2f14.6,a,i8,a,i8)')
      &        ' XC quadr. integrated density : ',
-     &        rho_int,' npts: ',nqtot,' nctrs: ',nctrs
+     &        rho_int,rho_absint,' npts: ',nqtot,' nctrs: ',nctrs
            else
               write(LuOut,'(a,f14.6,a,f14.6,a,i8,a,i8)')
-     &        ' XC quadr. integrated density (QM): ', rho_int,
+     &        ' XC quadr. integrated density (QM): ', rho_absint,
      &                                     ' (FDE): ',rho_int_fde,
      &        ' npts: ',nqtot,' nctrs: ',nctrs
            endif

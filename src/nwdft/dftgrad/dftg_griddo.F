@@ -1,7 +1,7 @@
       Subroutine dftg_griddo(rtdb,
      &     g_dens,ldew,
      &     ncoef_max, max_at_bf,
-     &     rho_int, nqtot, iniz, ifin, rho, delrho,
+     &     rho_int, rho_absint, nqtot, iniz, ifin, rho, delrho,
      &     func, d_qwght, qwght, qxyz, xyz,
      &     iandex, expo, ccoef, Amat, Amat2, Cmat,
      &     Cmat2, Bmat,  Fmat, Pmat, rq,
@@ -99,7 +99,7 @@ c
       integer  nbf_max
       integer nbf_ao_mxnbf_ce2
       double precision acc_AO_gauss 
-      double precision Ex, Ec, rho_int
+      double precision Ex, Ec, rho_int, rho_absint
       integer lrqbuf, irqbuf
 c
       integer k_qsh,l_qsh
@@ -222,7 +222,7 @@ cdebug      write(*,*) 'cd_coef', cd_coef(1:nbf_cd)
      &     ttau, kske, Mmat, Mmat2,
      &     kslap, Lmat,
      ,     int_mb(k_qat),
-     ,     int_mb(k_qsh),dbl_mb(irqbuf),dbl_mb(irij),rho_int,
+     ,     int_mb(k_qsh),dbl_mb(irqbuf),dbl_mb(irij),rho_int,rho_absint,
      D     func,d_qwght,rq0,hh,ppp,ff,zzz,
      D     drhonuc,ddelrhonuc,d2scr,force,
      D     acc_ao_gauss,

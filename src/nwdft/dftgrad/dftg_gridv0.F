@@ -93,7 +93,7 @@ c
       logical ldew, oprint
       double precision eps
       parameter(eps=1.d-8)
-      double precision rho_int
+      double precision rho_int, rho_absint
       integer me, nproc, NXprim, nbf_max, nqstep,
      &        npol, nxyz, max_at_bf,  nqtot,
      &        nd_qwght, len_Amat, len_Amat2, len_Cmat, 
@@ -252,6 +252,7 @@ c     Divide the multi-center integrand into a set of single center integrands.
 c     
       nqtot = 0
       rho_int = 0.D0
+      rho_absint = 0.D0
 c
       len_Cmat  = 3*n_per_rec*ipol
       len_Amat  = n_per_rec*2
@@ -583,7 +584,7 @@ c Daniel (1-14-13): We need to pass 3rd derivatives information
 c through here so we can evaluate the gradient of the XC-kernel.
       call dftg_gridv0a(rtdb,iga_dens,ldew,
      &     max_at_bf,
-     &     rho_int, nqtot, int_mb(iniz), int_mb(ifin),
+     &     rho_int, rho_absint, nqtot, int_mb(iniz), int_mb(ifin),
      &     dbl_mb(irho), dbl_mb(idelrho), dbl_mb(ifunc),
      &     dbl_mb(id_qwght), dbl_mb(iqwght),
      &     dbl_mb(iqxyz), dbl_mb(ixyz),dbl_mb(k_xyzm), 
@@ -618,7 +619,7 @@ c to true.
       call dftg_griddo(rtdb,
      &     iga_dens,ldew,
      &     ncoef_max, max_at_bf,
-     &     rho_int, nqtot, int_mb(iniz), int_mb(ifin),
+     &     rho_int, rho_absint, nqtot, int_mb(iniz), int_mb(ifin),
      &     dbl_mb(irho), dbl_mb(idelrho), 
      &     dbl_mb(ifunc), dbl_mb(id_qwght), dbl_mb(iqwght),
      &     dbl_mb(iqxyz), dbl_mb(ixyz),
@@ -686,11 +687,12 @@ c
 c
       call ga_igop(Msg_nqtot,nqtot,1,'+')
       call ga_dgop(Msg_Excrho,rho_int,1,'+')
+      call ga_dgop(Msg_Excrho,rho_absint,1,'+')
 c     
       if (me.eq.0 .and. oprint)then
          write(LuOut,'(a)')'         Num. Quad. of the Electron Density'
-         write(LuOut,'(a,f20.10)')' integrated electron density:  ',
-     &                            rho_int
+         write(LuOut,'(a,2f20.10)')' integrated electron density:  ',
+     &                            rho_int, rho_absint
          write(LuOut,'(a,i20)')' no. of quad. points/center :  ',
      &                         nqtot/natoms
          write(LuOut,*)

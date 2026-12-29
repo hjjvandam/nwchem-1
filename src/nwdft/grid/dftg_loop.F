@@ -8,7 +8,7 @@
      ,     iscr_loc,symops,gops,
      ,     qsh,aqbuf,rij, 
      ,     g_dens, ncoef_max, natoms, 
-     &     rho_int,
+     &     rho_int, rho_absint,
      &     iniz, ifin, rho, delrho, 
      &     hess, qwght, qxyz, xyz,iscr,
      &     expo, Bmat, Fmat, 
@@ -205,7 +205,7 @@ c
          nq_out=nq
          call dftg_gridv0b(nq_out,rad_sh,ictr,g_dens,
      &     max_at_bf,
-     &     rho_int, nq, iniz, ifin, rho, delrho,
+     &     rho_int, rho_absint, nq, iniz, ifin, rho, delrho,
      &     func, d_qwght, qwght, qxyz, xyz, bp,
      &     iandex, expo, Amat, Amat2, Cmat,
      &     Cmat2, Bmat, Fmat, Pmat,  rq,

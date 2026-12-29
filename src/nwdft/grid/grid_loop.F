@@ -19,7 +19,7 @@ c
      &     ttau, kske, Mmat, Mmat2,
      &     kslap, Lmat,
      ,     iqat,
-     ,     qsh,aqbuf,rij,rho_int,
+     ,     qsh,aqbuf,rij,rho_int,rho_absint,
      D     func,d_qwght,rq0,hh,ppp,ff,zzz,
      D     drhonuc,ddelrhonuc,d2scr,force,
      D     acc_ao_gauss,
@@ -56,7 +56,7 @@ cc AJL/End
       integer g_dens(*),ncoef_max,natoms
       integer qsh(3,*)
       double precision aqbuf(4,*)
-      double precision rij,rho_int
+      double precision rij,rho_int,rho_absint
       logical grad,kske,kslap
       integer iniz(*),ifin(*),nscr,iscr(*),ibf_ao(*),
      ,     g_vxc(*),nmat
@@ -218,7 +218,7 @@ cdebug                        write(*,*) tmat(1:nbf_cd)
      .                    dbl_mb(k_symops(2)),
      ,                    qsh, aqbuf,rij, 
      ,                    g_dens, ncoef_max, natoms, 
-     &                    rho_int,
+     &                    rho_int,rho_absint,
      &                    iniz, ifin, rho, delrho, 
      &                    hess, qwght, qxyz, xyz,iscr,
      &                    expo, Bmat, Fmat, 
@@ -270,7 +270,7 @@ c Daniel (1-11-13): Added XC-third derivative stuff
      .                    dbl_mb(k_symops(2)),
      ,                    qsh, aqbuf,rij, 
      ,                    g_dens, ncoef_max, natoms, 
-     &                    rho_int, nqtot, 
+     &                    rho_int, rho_absint, nqtot,
      &                    iniz, ifin, rho, delrho, 
      &                    hess, qwght, qxyz, xyz,iscr,nscr,
      &                    expo, ccoef, Bmat, Fmat, 
@@ -310,7 +310,7 @@ c Daniel (1-11-13): Added XC-third derivative stuff
      ,                 ntot_cube,ictr,qxyz, qwght, 
      ,                 rmax,grad,
      .                 g_dens, ncoef_max, natoms, 
-     &                 rho_int, nqtot, 
+     &                 rho_int, rho_absint, nqtot,
      &                 iniz, ifin, rho, delrho, 
      &                 hess,  xyz,iscr,nscr,
      &                 expo, ccoef, Bmat, Fmat, 

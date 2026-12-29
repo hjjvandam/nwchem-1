@@ -1,7 +1,7 @@
       subroutine grid_quadv0b(
      &     ictr_buf,qxyz, qwght, nqpts,rad,grad,
      &     g_dens, ncoef_max, natoms, 
-     &     rho_int, nqtot, 
+     &     rho_int, rho_absint, nqtot, 
      &     iniz, ifin, rho, delrho, 
      &     hess,  xyz,iscr,nscr,
      &     expo, ccoef, Bmat, Fmat, 
@@ -505,14 +505,17 @@ c
   
       nqtot = nqtot + nqpts
 c     
-      rho0=rho_int
+      rho0=rho_absint
       rho_int = rho_int + ddot(nqpts, qwght, 1, rho, 1)
+      do i = 1, nqpts
+        rho_absint = rho_absint + qwght(i)*abs(rho(i))
+      enddo
 
       if(oprint_qbecke) then
-          qbecke(ictr_buf)=qbecke(ictr_buf)+(rho_int-rho0)
+          qbecke(ictr_buf)=qbecke(ictr_buf)+(rho_absint-rho0)
       endif
 
-      if(do_scf.and.abs(rho0-rho_int).lt.tol_rho) goto 2010
+      if(do_scf.and.abs(rho0-rho_absint).lt.tol_rho) goto 2010
 c
 c     Evaluate the XC potential and energy sampling matrices.
 c     Set up pointer to the SCF density for the CPS LHS case.

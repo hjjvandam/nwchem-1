@@ -1,6 +1,6 @@
       subroutine dftg_gridv0b(nqpts,rad,ictr_buf,iga_dens,
      &     max_at_bf,
-     &     rho_int, nqtot, iniz, ifin, rho, delrho,
+     &     rho_int, rho_absint, nqtot, iniz, ifin, rho, delrho,
      &     func, d_qwght, qwght, qxyz, xyz, xyzm,
      &     iandex, expo, Amat, Amat2, Cmat,
      &     Cmat2, Bmat, Fmat, Pmat, rq,
@@ -122,6 +122,7 @@ c
       double precision Ex, Ec
       double precision StericEnergy
       double precision rho_int ! [in/out]
+      double precision rho_absint ! [in/out]
       double precision dabsmax,wmax
       external dabsmax
       integer grid_nbfm
@@ -346,6 +347,9 @@ c
       nqtot = nqtot + nqpts
       rho_int = rho_int + 
      &          ddot(nqpts, qwght, 1, rho, 1)
+      do i = 1, nqpts
+        rho_absint = rho_absint + qwght(i)*abs(rho(i))
+      enddo
 
 c Qin for lcdft and pop1
 c the idea is to add qwght to Amat, which is dfunc and will time drho,

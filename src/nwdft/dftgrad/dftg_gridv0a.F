@@ -1,6 +1,6 @@
       Subroutine dftg_gridv0a(rtdb,iga_dens,ldew,
      &            max_at_bf,
-     &            rho_int, nqtot, iniz, ifin, rho, delrho,
+     &            rho_int, rho_absint, nqtot, iniz, ifin, rho, delrho,
      &            func, d_qwght, qwght, qxyz, xyz, xyzm,
      &            iandex, expo, Amat, Amat2, Cmat,
      &            Cmat2, Bmat, Fmat, Pmat, rq,
@@ -108,7 +108,7 @@ c
       integer  nbf_max
       integer nbf_ao_mxnbf_ce2, ncontrset
       double precision acc_AO_gauss 
-      double precision Ex, Ec, rho_int,rad
+      double precision Ex, Ec, rho_int, rho_absint, rad
       integer nqpts_per_buf, nqpts, ictr_buf
       integer lrqbuf, irqbuf,
      .     ncube,istep,ntot_cube
@@ -280,7 +280,7 @@ c Daniel (1-16-13): Thread a variable through here that allows XC-third
 c derivativeis to happen.
          call dftg_gridv0b(nqpts,rad,ictr_buf,iga_dens,
      &     max_at_bf,
-     &     rho_int, nqtot, iniz, ifin, rho, delrho,
+     &     rho_int, rho_absint, nqtot, iniz, ifin, rho, delrho,
      &     func, d_qwght, qwght, qxyz, xyz, xyzm,
      &     iandex, expo, Amat, Amat2, Cmat,
      &     Cmat2, Bmat, Fmat, Pmat,  rq,
