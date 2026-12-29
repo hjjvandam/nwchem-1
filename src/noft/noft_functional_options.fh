@@ -2,6 +2,14 @@
 !>
 !> Enumerate solver algorithm options
 !>
+!> Due to extensive experimentation this file is littered with
+!> essentially obsolete options. They are kept for now to minimize
+!> the code changes, but should be removed before any release.
+!> To be removed:
+!> - All the schlenker functions as the Löwdin-Shull (ls) terms are not
+!>   generally applicable (ddft_ii is another version of this)
+!> - The whole weakstrong classification is probably useless
+!>
       integer, parameter :: same = 11
       integer, parameter :: conjugate = 12
       integer, parameter :: both = 13
@@ -12,23 +20,25 @@
       integer, parameter :: weakstrong_v = 18
       integer, parameter :: average = 19
       integer, parameter :: nocorrelation = 20
-      integer, parameter :: ddft = 21
-      integer, parameter :: ddft_ii = 22
-      integer, parameter :: dft = 23
-      integer, parameter :: noftf = 24
-      integer, parameter :: s0_ls = 25 ! None, don't use schlenker
-      integer, parameter :: s1_ls = 26
-      integer, parameter :: s2_ls = 27
-      integer, parameter :: s3_ls = 28
-      integer, parameter :: s2s3_ls = 29
-      integer, parameter :: s3s2_ls = 30
-      integer, parameter :: s6_ls = 31
-      integer, parameter :: s7_ls = 32
-      integer, parameter :: s8_ls = 33
-      integer, parameter :: s24_ls = 34 ! same as s2 but with power 4
-      integer, parameter :: s26_ls = 35 ! same as s2 but with power 6
-      integer, parameter :: s41_ls = 36
-      integer, parameter :: s42_ls = 37
-      integer, parameter :: s43_ls = 38
+      integer, parameter :: ddft = 21   ! Deviation density
+      integer, parameter :: didft = 22  ! Difference density
+      integer, parameter :: adidft = 23 ! Absolute difference density
+      integer, parameter :: ddft_ii = 24
+      integer, parameter :: dft = 25
+      integer, parameter :: noftf = 26
+      integer, parameter :: s0_ls = 27 ! None, don't use schlenker
+      integer, parameter :: s1_ls = 28
+      integer, parameter :: s2_ls = 29
+      integer, parameter :: s3_ls = 30
+      integer, parameter :: s2s3_ls = 31
+      integer, parameter :: s3s2_ls = 32
+      integer, parameter :: s6_ls = 33
+      integer, parameter :: s7_ls = 34
+      integer, parameter :: s8_ls = 35
+      integer, parameter :: s24_ls = 36 ! same as s2 but with power 4
+      integer, parameter :: s26_ls = 37 ! same as s2 but with power 6
+      integer, parameter :: s41_ls = 38
+      integer, parameter :: s42_ls = 39
+      integer, parameter :: s43_ls = 40
 !
 !-----------------------------------------------------------------------
