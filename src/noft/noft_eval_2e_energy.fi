@@ -200,6 +200,8 @@
       noft_energy%e_correlation_ab = en_2el_corr
 !
       if (functional.eq.ddft.or.
+     &    functional.eq.didft.or.
+     &    functional.eq.adidft.or.
      &    functional.eq.ddft_ii.or.
      &    functional.eq.dft.or.
      &    functional.eq.noftf.or.
@@ -230,6 +232,8 @@
       noft_energy%e_correlation_aa = en_2el_corr
 !
       if (functional.eq.ddft.or.
+     &    functional.eq.didft.or.
+     &    functional.eq.adidft.or.
      &    functional.eq.ddft_ii.or.
      &    functional.eq.dft.or.
      &    functional.eq.noftf.or.
