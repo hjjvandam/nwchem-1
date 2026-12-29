@@ -16,6 +16,7 @@
 #include "errquit.fh"
 #include "inp.fh"
 #include "mafdecls.fh"
+#include "noft_constants.fh"
 #include "noft_functional_options.fh"
 #include "noft_restricted_options.fh"
 #include "noft_solver_options.fh"
@@ -323,6 +324,7 @@
           if (.not. inp_f(temperature))
      &      call errquit("noft_input: read temperature failed",
      &                   0, INPUT_ERR)
+          temperature = temperature * Kelvin2Hartree
           if (.not. rtdb_put(rtdb, "noft:temperature", mt_dbl, 1,
      &                       temperature))
      &      call errquit("noft_input: rtdb_put failed", 80, RTDB_ERR)

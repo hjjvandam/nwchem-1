@@ -8,6 +8,7 @@
 #include "errquit.fh"
 #include "global.fh"
 #include "stdio.fh"
+#include "noft_constants.fh"
 #include "noft_restricted_options.fh"
 #include "noft_solver_options.fh"
 #include "noft_functional_options.fh"
@@ -35,6 +36,8 @@
         else if (noft_params%restricted.eq.unrestricted) then
           write(luout,'("unrestricted")')
         endif
+        write(luout,'(" initial temperature           : ",f12.6," K")')
+     &    noft_params%temperature*Hartree2Kelvin
         write(luout,'(" functional                    : ",$)')
         if (noft_params%functional.eq.same) then
           write(luout,'("bracket same side, and weak correlation")')

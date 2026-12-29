@@ -1,0 +1,11 @@
+!-----------------------------------------------------------------------
+!>
+!> \brief (Physical) Constants
+!>
+!> (Physical) constants from "2022 CODATA recommended values", see
+!> https://physics.nist.gov/cuu/Constants/index.html.
+!>
+      real(kind=dp), parameter :: Hartree2Kelvin = 315775.02480398_dp
+      real(kind=dp), parameter :: Kelvin2Hartree = 1.0_dp/Hartree2Kelvin
+!
+!-----------------------------------------------------------------------
