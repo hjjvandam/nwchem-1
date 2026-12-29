@@ -80,7 +80,7 @@
 !
       fac = 0.5_dp * c_ddft
       do ii = ilo(1), ihi(1)
-        diff(ii) = abs(dip(ii)-doft(ii))**p_ddft
+        diff(ii) = fac*abs(4.0d0*(dip(ii)-doft(ii)))**p_ddft
       enddo
 !
       end subroutine adiff_occupations_calculate_1
@@ -167,7 +167,8 @@
       fac = 0.5_dp * c_ddft
       do ii = ilo(1), ihi(1)
         tmp = doft(ii)-dip(ii)
-        diff(ii) = sign(abs(tmp)**p_ddft,tmp)
+!       diff(ii) = sign(abs(tmp)**p_ddft,tmp)
+        diff(ii) = fac*sign(abs(4.0_dp*tmp)**p_ddft,tmp)
       enddo
 !
       end subroutine diff_occupations_calculate_1
