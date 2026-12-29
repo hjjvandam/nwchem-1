@@ -123,7 +123,7 @@ c        ======> SPIN-UNRESTRICTED <======
 c
          P3 = -(6.0d0/PI)**(p_ddft_d-1.0d0)
          do 20 n = 1,nq
-            if (rho(n,1).gt.tol_rho)then
+            if (abs(rho(n,2))+abs(rho(n,3)).gt.tol_rho)then
                rho32=0.0d0
                rho33=0.0d0
                if (abs(rho(n,2)).gt.tol_rho)

@@ -235,7 +235,7 @@ c
               P_MAXJ=0d0
               do jat=1,iat
                  if(iniz(jat).ne.0) 
-     .                P_MAXJ=max(P_MAXJ,rdens_atom(jat,iat,1))
+     .                P_MAXJ=max(P_MAXJ,abs(rdens_atom(jat,iat,1)))
               enddo
             endif
             if (wmax*FUNC_MAXI*FUNC_MAXJ*P_MAXJ.lt.tol_rho) goto 225
@@ -261,9 +261,9 @@ c
      .        FUNC_MAXJ = max(FUNC_MAXJ,rdelchi_atom(jat))
             doitt=.true.
             if(what.lt.2) then
-              P_MAXIJ = rdens_atom(iat,jat,1)
+              P_MAXIJ = abs(rdens_atom(iat,jat,1))
               if(ipol.eq.2) P_MAXIJ = max(P_MAXIJ,
-     &             rdens_atom(iat,jat,2))
+     &             abs(rdens_atom(iat,jat,2)))
               doitt=(wmax*FUNC_MAXI*FUNC_MAXJ*P_MAXIJ.ge.tol_rho)
             endif
             call endtimer(monitor_rscreen0)
@@ -462,6 +462,16 @@ c
   220    continue
   225    continue
   230 continue
+!
+!     When doing difference density functional models the density
+!     is the redistribution density of electrons due to correlation.
+!     In this redistribution negative values are totally legit
+!     (required even), so no zapping should be done
+!
+!     Ironic that I should be the one who wants this zapping gone.
+!
+      zapnegatives=.false.
+!
       if(zapnegatives) then
 c
 c     Enforce results that are compatible with the laws of physics.
@@ -754,7 +764,7 @@ c
 c     
 c     screening parameters
 c     
-                              P_MAXIJ = rdens_atom(iat,jat,ii)
+                              P_MAXIJ = abs(rdens_atom(iat,jat,ii))
                               if (wmax*FUNC_MAXI*FUNC_MAXJ*P_MAXIJ.
      P                             ge.tol_rho) then
                                  nonzero=nonzero+1
