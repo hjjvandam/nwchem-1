@@ -184,12 +184,17 @@
 !     noft_energy%e_correlation_ddft = EFc
 !     noft_energy%e_correlation_ddft = - 1000.0_dp*(EFc - EFip)
       if (noft_parameters%functional.eq.ddft.or.
+     &    noft_parameters%functional.eq.didft.or.
+     &    noft_parameters%functional.eq.adidft.or.
      &    noft_parameters%functional.eq.ddft_ii) then
         noft_energy%e_correlation_ddft = EFc*noft_parameters%c_ddft
         noft_energy%e_correlation_dft = 0.0_dp
       else if (noft_parameters%functional.eq.dft) then
         noft_energy%e_correlation_ddft = 0.0_dp
         noft_energy%e_correlation_dft = EFc*noft_parameters%c_dft
+      else
+        noft_energy%e_correlation_ddft = 0.0_dp
+        noft_energy%e_correlation_dft = 0.0_dp
       endif
 !
       if (.not.ga_destroy(g_vxc(2)))
